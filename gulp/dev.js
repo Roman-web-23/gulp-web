@@ -38,7 +38,6 @@ gulp.task("clean:dev", function (done) {
 gulp.task("html:dev", function () {
 	return gulp
 		.src(["./src/html/**/*.html", "!./src/html/blocks/*.html"])
-		.pipe(changed("./build/"))
 		.pipe(plumber(plumberNotify("HTML")))
 		.pipe(fileInclude({ prefix: "@@", basepath: "@file" }))
 		.pipe(gulp.dest("./build/"))
